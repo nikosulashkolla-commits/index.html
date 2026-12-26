@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLATFORMA DIGJITALE TIK I–V — Shkolla "Mehmet Xhaferi" Xarrë</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #dbeafe 0%, #f0fdf4 48%, #fff7ed 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .shell { max-width: 1120px; margin: 0 auto; padding: 18px 16px 56px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255,255,255,0.94); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff; display: grid; place-items: center; font-size: 24px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; border-radius: 12px; font-weight: 800; transition: 0.15s ease; }
+    .btn {
+      padding: 9px 14px; font-size: 0.88rem; background: #f1f5f9; color: var(--ink);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger-soft { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 14px 16px; }
+    .stat-k { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .stat-v { font-size: 1.45rem; font-weight: 900; margin-top: 2px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.88rem; font-weight: 800; color: #334155; }
+    .field input, .field select {
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      font-size: 0.98rem; font-weight: 600; background: #fff; color: var(--ink);
+    }
+    .pill {
+      display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; background: var(--primary-soft); color: var(--primary);
+    }
+    .option {
+      width: 100%; text-align: left; padding: 13px 16px; border-radius: 13px;
+      border: 2px solid var(--border); background: #f8fafc; color: var(--ink);
+      font-size: 0.98rem; font-weight: 700; display: flex; gap: 12px; align-items: center; margin-bottom: 10px;
+    }
+    .option.ok { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .option.bad { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .letter { width: 30px; height: 30px; border-radius: 9px; background: #e2e8f0; display: grid; place-items: center; font-weight: 900; flex-shrink: 0; }
+    .feedback { padding: 15px 18px; border-radius: 13px; margin: 14px 0 18px; font-weight: 600; line-height: 1.5; }
+    .feedback.ok { background: var(--success-bg); color: #14532d; border: 1px solid #86efac; }
+    .feedback.bad { background: var(--danger-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .note-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 13px; padding: 13px 16px; font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; }
+    .toast-host { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: grid; gap: 8px; max-width: 360px; }
+    .toast { background: #0f172a; color: #fff; padding: 11px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🏫</div>
+        <div>
+          <h1>PLATFORMA DIGJITALE TIK I–V</h1>
+          <p id="sessionSubtitle">Shkolla "Mehmet Xhaferi" Xarrë • Sinkronizim Live</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="navStudent" type="button">🎒 Nxënësi</button>
+        <button class="btn btn-warning" id="navNotebook" type="button">📓 Gabimet (<span id="hdrMistakes">0</span>)</button>
+        <button class="btn btn-primary" id="navBigScreen" type="button">🖥️ Ekrani i Madh</button>
+        <button class="btn" id="navTeacher" type="button">👩‍🏫 Mësuesi</button>
+        <button class="btn btn-danger-soft hidden" id="btnLogout" type="button">↪ Dil</button>
+      </div>
+    </header>
+    <div id="viewMount"></div>
+  </div>
+  <div class="toast-host" id="toastHost"></div>
+
+  <script>
+    const DB_KEY = "platforma_tik_xarre_db_v1";
+    const LIVE_ROOMS_KEY = "platforma_tik_xarre_live_rooms_v1";
+    const TEACHER_PIN = "1234";
+    const QUESTIONS_PER_QUIZ = 10;
+
+    const GRADES = {
+      1: { name: "Klasa 1", topic: "Pjesët e kompjuterit & sjellja", icon: "🖥️" },
+      2: { name: "Klasa 2", topic: "Maus, tastierë & ikona", icon: "⌨️" },
+      3: { name: "Klasa 3", topic: "Vizatim, tekst & ruajtje", icon: "🎨" },
+      4: { name: "Klasa 4", topic: "Dosje, internet & siguri", icon: "🌐" },
+      5: { name: "Klasa 5", topic: "Algoritme, rrjete & etikë", icon: "🧩" }
+    };
+
+    const BASE_QUESTIONS = [
+      { id: "g1-1", grade: 1, q: "Cila pajisje tregon figurat dhe tekstin para teje?", opts: ["Monitori", "Tastiera", "Altoparlanti", "Skaneri"], ans: 0, exp: "Monitori shfaq pamjet dhe tekstin." },
+      { id: "g1-2", grade: 1, q: "Si quhet pajisja me butona që lëviz shigjetën në ekran?", opts: ["Mausi (miushi)", "Kufjet", "Kamera", "Printeri"], ans: 0, exp: "Mausi kontrollon kursorin në ekran." },
+      { id: "g1-3", grade: 1, q: "Çfarë duhet të bësh me ujin pranë kompjuterit?", opts: ["T'a mbash larg", "T'a vësh mbi tastierë", "T'a derdhësh te kasa", "Nuk ka rëndësi"], ans: 0, exp: "Lëngjet dëmtojnë pajisjet elektrike." },
+      { id: "g2-1", grade: 2, q: "Cili tast bën hapësirë midis fjalëve?", opts: ["Spacebar", "Enter", "Backspace", "Shift"], ans: 0, exp: "Spacebar shton hapësirë mes fjalëve." },
+      { id: "g2-2", grade: 2, q: "Cili tast fshin shkronjën majtas kursorit?", opts: ["Backspace", "Tab", "Alt", "Esc"], ans: 0, exp: "Backspace fshin karakterin para kursorit." },
+      { id: "g3-1", grade: 3, q: "Çfarë bën komanda Save (Ctrl + S)?", opts: ["Ruan punën", "Fshin skedarin", "Printon", "Mbyll dritaren"], ans: 0, exp: "Save ruan ndryshimet e dokumentit." },
+      { id: "g3-2", grade: 3, q: "Çfarë bën Undo (Ctrl + Z)?", opts: ["Kthen prapa veprimin e fundit", "Hap skedar të ri", "Fik ekranin", "Kopjon"], ans: 0, exp: "Undo zhbën gabimin e fundit." },
+      { id: "g4-1", grade: 4, q: "Cili është fjalëkalim i fortë?", opts: ["Shkoll@2026!Tik", "123456", "password", "emri"], ans: 0, exp: "Kombinon shkronja, numra dhe simbole." },
+      { id: "g4-2", grade: 4, q: "Çfarë tregon ikona e drynit (HTTPS)?", opts: ["Lidhje më të sigurt", "Bateri bosh", "Kompjuter të fikur", "Pa internet"], ans: 0, exp: "HTTPS enkripton të dhënat." },
+      { id: "g5-1", grade: 5, q: "Çfarë është një algoritëm?", opts: ["Seri hapash të qartë", "Kabllo rrjeti", "Defekt ekrani", "Kartë grafike"], ans: 0, exp: "Algoritmi është rendi logjik i hapave." }
+    ];
+
+    const QUESTIONS = (() => {
+      const out = [];
+      for (let g = 1; g <= 5; g++) {
+        const pool = BASE_QUESTIONS.filter(q => q.grade === g);
+        for (let qNum = 1; qNum <= 5; qNum++) {
+          for (let i = 0; i < QUESTIONS_PER_QUIZ; i++) {
+            const base = pool[i % pool.length];
+            out.push({
+              id: `g${g}-q${qNum}-i${i + 1}`,
+              grade: g,
+              quizNum: qNum,
+              q: `${base.q} (Kuizi ${qNum})`,
+              opts: base.opts,
+              ans: base.ans,
+              exp: base.exp
+            });
+          }
+        }
+      }
+      return out;
+    })();
+
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("platforma_tik_xarre_live") : null;
+
+    const LiveSync = (() => {
+      let activeCode = "XAR101";
+      let rooms = {};
+      let listeners = [];
+
+      function loadRooms() {
+        try { rooms = JSON.parse(localStorage.getItem(LIVE_ROOMS_KEY) || "{}"); } catch { rooms = {}; }
+        return rooms;
+      }
+      function saveRooms() {
+        try { localStorage.setItem(LIVE_ROOMS_KEY, JSON.stringify(rooms)); } catch {}
+      }
+      function makeRoom(code, grade = 1, quizNum = 1) {
+        return { code, grade, quizNum, locked: false, livePhase: "lobby", liveQuestionIndex: 0, students: {} };
+      }
+      function emit(code, room) {
+        rooms[code] = room;
+        saveRooms();
+        if (bc) {
+          try { bc.postMessage({ type: "room_update", code, room }); } catch {}
+        }
+        listeners.forEach(fn => fn(code, room));
+      }
+      function getRoom(code) {
+        loadRooms();
+        const clean = String(code || activeCode || "XAR101").trim().toUpperCase().slice(0, 6) || "XAR101";
+        return rooms[clean] || null;
+      }
+      function subscribeRoom(code, fn) {
+        activeCode = String(code || "XAR101").trim().toUpperCase().slice(0, 6) || "XAR101";
+        if (fn && !listeners.includes(fn)) listeners.push(fn);
+        loadRooms();
+        if (!rooms[activeCode]) { rooms[activeCode] = makeRoom(activeCode); saveRooms(); }
+        listeners.forEach(cb => cb(activeCode, rooms[activeCode]));
+      }
+      function updateRoom(code, patch) {
+        const clean = String(code || activeCode || "XAR101").trim().toUpperCase().slice(0, 6) || "XAR101";
+        loadRooms();
+        const cur = rooms[clean] || makeRoom(clean);
+        const next = { ...cur, ...patch, code: clean, students: patch.students !== undefined ? patch.students : { ...(cur.students || {}) } };
+        emit(clean, next);
+        return next;
+      }
+      function upsertStudent(code, studentId, payload) {
+        const clean = String(code || activeCode || "XAR101").trim().toUpperCase().slice(0, 6) || "XAR101";
+        loadRooms();
+        const cur = rooms[clean] || makeRoom(clean, payload.grade || 1, payload.quizNum || 1);
+        if (cur.locked && !payload.allowDuringLock) return { locked: true };
+        const prev = (cur.students && cur.students[studentId]) || {};
+        const nextStudent = { ...prev, ...payload, updatedAt: Date.now() };
+        const nextRoom = { ...cur, students: { ...(cur.students || {}), [studentId]: nextStudent } };
+        emit(clean, nextRoom);
+        return { locked: false, room: nextRoom };
+      }
+      function resetRoom(code) {
+        const clean = String(code || activeCode || "XAR101").trim().toUpperCase().slice(0, 6) || "XAR101";
+        loadRooms();
+        const cur = rooms[clean] || makeRoom(clean);
+        const next = { ...cur, livePhase: "lobby", liveQuestionIndex: 0, students: {} };
+        emit(clean, next);
+      }
+
+      if (bc) {
+        bc.onmessage = (ev) => {
+          const d = ev.data;
+          if (!d || !d.code || !d.room) return;
+          loadRooms();
+          rooms[d.code] = d.room;
+          saveRooms();
+          listeners.forEach(fn => fn(d.code, d.room));
+        };
+      }
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === LIVE_ROOMS_KEY) {
+          loadRooms();
+          const r = rooms[activeCode];
+          if (r) listeners.forEach(fn => fn(activeCode, r));
+        }
+      });
+      setInterval(() => {
+        loadRooms();
+        const r = rooms[activeCode];
+        if (r) listeners.forEach(fn => fn(activeCode, r));
+      }, 450);
+
+      return { getRoom, subscribeRoom, updateRoom, upsertStudent, resetRoom };
+    })();
+
+    function defaultDb() {
+      return {
+        session: { role: null, studentId: null },
+        students: {},
+        live: { roomCode: "XAR101", studentJoinedCode: "", quizSession: null },
+        ui: { view: "login", activeQuiz: 1, queue: [], idx: 0, lastAns: null, filterGrade: "" }
+      };
+    }
+
+    let db = loadDb();
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return defaultDb();
+        const p = JSON.parse(raw);
+        return { ...defaultDb(), ...p, live: { ...defaultDb().live, ...(p.live || {}) }, ui: { ...defaultDb().ui, ...(p.ui || {}) } };
+      } catch { return defaultDb(); }
+    }
+    function saveDb() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {} }
+    function toast(msg) {
+      const host = document.getElementById("toastHost");
+      const el = document.createElement("div");
+      el.className = "toast"; el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+    function currentStudent() {
+      if (db.session.role !== "student" || !db.session.studentId) return null;
+      return db.students[db.session.studentId] || null;
+    }
+
+    function studentLogin(nameRaw, gradeRaw, roomCodeRaw) {
+      const name = String(nameRaw || "").trim();
+      const gradeLevel = Number(gradeRaw) || 1;
+      const roomCode = String(roomCodeRaw || "").trim().toUpperCase().slice(0, 6);
+      if (!name) return toast("Shkruaj emrin dhe mbiemrin e nxënësit.");
+
+      const norm = name.toLowerCase().replace(/\s+/g, "_");
+      const existing = Object.values(db.students).find(s => s.name.toLowerCase().replace(/\s+/g, "_") === norm);
+      if (existing && Number(existing.gradeLevel) !== gradeLevel) {
+        return toast(`Ky nxënës është i kyçur në Klasën ${existing.gradeLevel}. Nuk lejohet ndërrimi i klasës.`);
+      }
+
+      const id = `klasa_${gradeLevel}|${norm}`;
+      if (!db.students[id]) {
+        db.students[id] = { id, name, gradeLevel, points: 0, solved: [], mistakes: [], attempts: 0 };
+      }
+      db.session = { role: "student", studentId: id };
+      db.live.studentJoinedCode = roomCode;
+      if (roomCode) {
+        db.live.roomCode = roomCode;
+        LiveSync.subscribeRoom(roomCode);
+        const room = LiveSync.getRoom(roomCode);
+        if (room && room.locked) {
+          toast(`Dhoma ${roomCode} është e kyçur nga mësuesi.`);
+          db.live.studentJoinedCode = "";
+        } else {
+          LiveSync.upsertStudent(roomCode, id, {
+            id, name, grade: gradeLevel,
+            answeredCount: 0, correctCount: 0, totalCount: QUESTIONS_PER_QUIZ,
+            points: 0, accuracy: 0, status: "Në pritje të komandës së mësuesit...",
+            finished: false, allowDuringLock: true
+          });
+        }
+      }
+      db.ui.view = roomCode ? "live_student" : "student_home";
+      saveDb();
+      render();
+    }
+
+    function answerLiveQuestion(optIdx) {
+      const st = currentStudent();
+      const roomCode = (db.live.studentJoinedCode || "").trim().toUpperCase();
+      const room = LiveSync.getRoom(roomCode);
+      if (!st || !room || room.livePhase !== "active") return;
+      const qIdx = Number(room.liveQuestionIndex || 0);
+      const qs = QUESTIONS.filter(q => q.grade === st.gradeLevel && q.quizNum === (room.quizNum || 1));
+      const q = qs[qIdx] || qs[0];
+      if (!q) return;
+
+      const sess = db.live.quizSession || { answeredByIndex: {}, score: 0, correct: 0 };
+      if (sess.answeredByIndex[qIdx] !== undefined) return;
+      const ok = optIdx === q.ans;
+      sess.answeredByIndex[qIdx] = optIdx;
+      if (ok) { sess.correct += 1; sess.score += 10; st.points += 10; }
+      st.attempts += 1;
+      db.live.quizSession = sess;
+      db.ui.lastAns = { chosen: optIdx, ok, exp: q.exp, ans: q.ans };
+
+      const answeredCount = Object.keys(sess.answeredByIndex).length;
+      const accuracy = Math.round((sess.correct / Math.max(1, answeredCount)) * 100);
+      const finished = answeredCount >= qs.length;
+
+      LiveSync.upsertStudent(roomCode, st.id, {
+        id: st.id, name: st.name, grade: st.gradeLevel,
+        answeredCount, correctCount: sess.correct, totalCount: qs.length,
+        points: sess.score, accuracy,
+        status: finished ? "Përfundoi kuizin ✅" : `Përgjigjur ${answeredCount}/${qs.length}`,
+        finished, allowDuringLock: true
+      });
+      saveDb();
+      render();
+    }
+
+    function renderLogin() {
+      return `
+        <div class="note-box">
+          🔒 Nxënësit hyjnë me emrin, klasën e tyre (e kyçur) dhe kodin e dhomës. Kuizet hapen vetëm pasi mësuesi jep komandën nga ekrani i madh.
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h2 style="margin:0 0 12px;">🎒 Hyrja e Nxënësit</h2>
+            <div class="field"><label>Emri dhe mbiemri</label><input id="stName" type="text" placeholder="p.sh. Arta Hoxha" /></div>
+            <div class="field"><label>Klasa</label>
+              <select id="stGrade">
+                <option value="1">Klasa 1</option><option value="2">Klasa 2</option><option value="3">Klasa 3</option>
+                <option value="4">Klasa 4</option><option value="5">Klasa 5</option>
+              </select>
+            </div>
+            <div class="field"><label>Kodi i dhomës Live (opsional)</label><input id="stRoom" type="text" value="${db.live.roomCode || "XAR101"}" maxlength="6" /></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" type="button" id="btnStudentEnter">Fillo punën →</button>
+          </div>
+          <div class="panel">
+            <h2 style="margin:0 0 12px;">👩‍🏫 Paneli i Mësuesit</h2>
+            <div class="field"><label>PIN-i i mësuesit</label><input id="tPin" type="password" placeholder="1234" /></div>
+            <button class="btn btn-success" style="width:100%;justify-content:center;" type="button" id="btnTeacherEnter">Hap Panelin</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentHome(st) {
+      const g = Number(st.gradeLevel) || 1;
+      const info = GRADES[g];
+      const code = (db.live.studentJoinedCode || db.live.roomCode || "XAR101").toUpperCase();
+      const room = LiveSync.getRoom(code);
+      const canOpen = Boolean(room && room.livePhase === "active" && !room.locked);
+
+      return `
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-k">Nxënësi</div><div class="stat-v" style="font-size:1.1rem;">${st.name}</div></div>
+          <div class="stat"><div class="stat-k">Klasa e kyçur</div><div class="stat-v">${info.name} 🔒</div></div>
+          <div class="stat"><div class="stat-k">Pikët</div><div class="stat-v">${st.points || 0}</div></div>
+        </div>
+        <div class="panel">
+          <h2 style="margin:0 0 6px;">${info.icon} ${info.name} — ${info.topic}</h2>
+          <p style="color:var(--muted);font-weight:700;">
+            ${canOpen ? "🟢 Mësuesi ka hapur kuizin! Zgjidhni kuizin." : "⏳ Në pritje të komandës së mësuesit nga ekrani i madh."}
+          </p>
+          <div class="grid-5">
+            ${[1,2,3,4,5].map(qNum => `
+              <button class="btn ${canOpen ? "btn-primary" : ""}" ${canOpen ? "" : "disabled"} type="button" onclick="db.ui.activeQuiz=${qNum};db.ui.view='live_student';render();">
+                ${canOpen ? `Kuizi ${qNum}` : `🔒 Kuizi ${qNum}`}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLiveStudent(st) {
+      const code = (db.live.studentJoinedCode || db.live.roomCode || "XAR101").toUpperCase();
+      const room = LiveSync.getRoom(code) || { livePhase: "lobby", liveQuestionIndex: 0, quizNum: 1 };
+      if (room.livePhase !== "active") {
+        return `<div class="panel" style="text-align:center;padding:42px;">
+          <div style="font-size:2.4rem;">⏳</div>
+          <h2>${room.livePhase === "finished" ? "Kuizi përfundoi!" : "Në pritje të komandës së mësuesit"}</h2>
+          <p style="color:var(--muted);font-weight:700;">Dhoma: <strong>${code}</strong> • Klasa e kyçur: <strong>${GRADES[st.gradeLevel].name}</strong></p>
+        </div>`;
+      }
+      const qs = QUESTIONS.filter(q => q.grade === st.gradeLevel && q.quizNum === (room.quizNum || 1));
+      const qIdx = Number(room.liveQuestionIndex || 0);
+      const q = qs[qIdx] || qs[0];
+      const letters = ["A", "B", "C", "D"];
+      const ans = db.ui.lastAns;
+
+      return `<div class="panel">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <span class="pill">Dhoma ${code} • ${GRADES[st.gradeLevel].name}</span>
+          <strong>Pyetja ${qIdx + 1} / ${qs.length}</strong>
+        </div>
+        <h2 style="margin:0 0 16px;">${q.q}</h2>
+        ${q.opts.map((o, i) => {
+          let cls = "option";
+          if (ans) { if (i === q.ans) cls += " ok"; else if (i === ans.chosen && !ans.ok) cls += " bad"; }
+          return `<button class="${cls}" type="button" ${ans ? "disabled" : ""} onclick="answerLiveQuestion(${i})"><span class="letter">${letters[i]}</span><span>${o}</span></button>`;
+        }).join("")}
+        ${ans ? `<div class="feedback ${ans.ok ? "ok" : "bad"}"><strong>${ans.ok ? "E saktë!" : "E pasaktë."}</strong> ${ans.exp}</div>` : ""}
+      </div>`;
+    }
+
+    function renderBigScreen() {
+      const code = (db.live.roomCode || "XAR101").toUpperCase();
+      const room = LiveSync.getRoom(code) || { code, grade: 1, quizNum: 1, livePhase: "lobby", liveQuestionIndex: 0, students: {} };
+      const qs = QUESTIONS.filter(q => q.grade === (room.grade || 1) && q.quizNum === (room.quizNum || 1));
+      const qIdx = Number(room.liveQuestionIndex || 0);
+      const q = qs[qIdx] || qs[0];
+      const entries = Object.values(room.students || {}).sort((a, b) => (b.points || 0) - (a.points || 0));
+
+      return `
+        <div class="panel" style="background:#0f172a;color:#fff;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+            <div>
+              <div style="font-size:0.8rem;font-weight:800;color:#93c5fd;">KODI I DHOMËS: ${code}</div>
+              <h2 style="margin:4px 0;">${GRADES[room.grade || 1].name} • Kuizi ${room.quizNum || 1} • Nxënës të lidhur: ${entries.length}</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-success" type="button" id="btnLiveStart">▶ Hap pyetjet te nxënësit</button>
+              <button class="btn" type="button" id="btnLivePrev">← Pyetja e mëparshme</button>
+              <button class="btn btn-primary" type="button" id="btnLiveNext">Pyetja tjetër →</button>
+              <button class="btn btn-warning" type="button" id="btnLiveFinish">🏁 Përfundo</button>
+              <button class="btn btn-danger-soft" type="button" id="btnLiveReset">🗑️ Pastro dhomën</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="pill">Pyetja ${qIdx + 1} / ${qs.length}</div>
+          <h2 style="margin:10px 0 12px;">${q ? q.q : ""}</h2>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 12px;">📊 Rezultatet Live të Nxënësve (${entries.length})</h3>
+          <table>
+            <thead><tr><th>#</th><th>Nxënësi</th><th>Klasa</th><th>Progresi</th><th>Pikët</th><th>Statusi</th></tr></thead>
+            <tbody>
+              ${entries.length ? entries.map((s, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${s.name}</strong></td>
+                  <td>Klasa ${s.grade}</td>
+                  <td>${s.answeredCount || 0}/${s.totalCount || 10}</td>
+                  <td><strong>${s.points || 0}</strong></td>
+                  <td>${s.status || "Në dhomë"}</td>
+                </tr>
+              `).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Asnjë nxënës nuk ka hyrë ende me kodin ${code}.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderTeacher() {
+      const list = Object.values(db.students);
+      return `<div class="panel">
+        <h2 style="margin:0 0 12px;">👩‍🏫 Paneli i Mësuesit</h2>
+        <table>
+          <thead><tr><th>Nxënësi</th><th>Klasa</th><th>Pikë</th><th>Tentime</th></tr></thead>
+          <tbody>
+            ${list.length ? list.map(s => `<tr><td>${s.name}</td><td>Klasa ${s.gradeLevel}</td><td>${s.points || 0}</td><td>${s.attempts || 0}</td></tr>`).join("") : `<tr><td colspan="4">Nuk ka të dhëna.</td></tr>`}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    function bindDynamic() {
+      document.getElementById("btnStudentEnter")?.addEventListener("click", () => {
+        studentLogin(document.getElementById("stName").value, document.getElementById("stGrade").value, document.getElementById("stRoom").value);
+      });
+      document.getElementById("btnTeacherEnter")?.addEventListener("click", () => {
+        if ((document.getElementById("tPin").value || "").trim() !== TEACHER_PIN) return toast("PIN-i është i pasaktë.");
+        db.session = { role: "teacher", studentId: null };
+        db.ui.view = "teacher";
+        saveDb(); render();
+      });
+      const code = (db.live.roomCode || "XAR101").toUpperCase();
+      document.getElementById("btnLiveStart")?.addEventListener("click", () => {
+        db.ui.lastAns = null;
+        LiveSync.updateRoom(code, { livePhase: "active", liveQuestionIndex: 0 });
+        toast("Pyetjet u hapën te nxënësit.");
+      });
+      document.getElementById("btnLivePrev")?.addEventListener("click", () => {
+        const r = LiveSync.getRoom(code) || { liveQuestionIndex: 0 };
+        db.ui.lastAns = null;
+        LiveSync.updateRoom(code, { livePhase: "active", liveQuestionIndex: Math.max(0, (r.liveQuestionIndex || 0) - 1) });
+      });
+      document.getElementById("btnLiveNext")?.addEventListener("click", () => {
+        const r = LiveSync.getRoom(code) || { liveQuestionIndex: 0 };
+        db.ui.lastAns = null;
+        LiveSync.updateRoom(code, { livePhase: "active", liveQuestionIndex: Math.min(9, (r.liveQuestionIndex || 0) + 1) });
+      });
+      document.getElementById("btnLiveFinish")?.addEventListener("click", () => {
+        LiveSync.updateRoom(code, { livePhase: "finished" });
+        toast("Kuizi u mbyll dhe u shfaq përfundimi.");
+      });
+      document.getElementById("btnLiveReset")?.addEventListener("click", () => {
+        LiveSync.resetRoom(code);
+        toast("Dhoma u pastrua.");
+      });
+    }
+
+    function render() {
+      const st = currentStudent();
+      const isTeacher = db.session.role === "teacher";
+      document.getElementById("btnLogout").classList.toggle("hidden", !st && !isTeacher);
+      document.getElementById("navTeacher").classList.toggle("hidden", Boolean(st));
+      document.getElementById("hdrMistakes").textContent = st ? (st.mistakes?.length || 0) : 0;
+
+      const mount = document.getElementById("viewMount");
+      if (db.ui.view === "big_screen" && !st) mount.innerHTML = renderBigScreen();
+      else if (isTeacher) mount.innerHTML = renderTeacher();
+      else if (!st) mount.innerHTML = renderLogin();
+      else if (db.ui.view === "live_student") mount.innerHTML = renderLiveStudent(st);
+      else mount.innerHTML = renderStudentHome(st);
+
+      bindDynamic();
+    }
+
+    document.getElementById("navStudent").addEventListener("click", () => {
+      db.session.role = currentStudent() ? "student" : null;
+      db.ui.view = currentStudent() ? "student_home" : "login";
+      render();
+    });
+    document.getElementById("navBigScreen").addEventListener("click", () => {
+      if (currentStudent()) return toast("Paneli i ekranit të madh nuk lejohet për nxënësin.");
+      db.ui.view = "big_screen";
+      LiveSync.subscribeRoom(db.live.roomCode || "XAR101", () => { if (db.ui.view === "big_screen") render(); });
+      render();
+    });
+    document.getElementById("navTeacher").addEventListener("click", () => {
+      if (currentStudent()) return;
+      const pin = prompt("Shkruaj PIN-in e mësuesit:");
+      if (pin === TEACHER_PIN) { db.session = { role: "teacher", studentId: null }; db.ui.view = "teacher"; render(); }
+      else if (pin !== null) toast("PIN-i është i pasaktë.");
+    });
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      db.session = { role: null, studentId: null };
+      db.live.studentJoinedCode = "";
+      db.ui.view = "login";
+      saveDb(); render();
+    });
+
+    LiveSync.subscribeRoom(db.live.roomCode || "XAR101", () => {
+      if (db.ui.view === "big_screen" || db.ui.view === "live_student") render();
+    });
+    render();
+  </script>
+</body>
+</html>
